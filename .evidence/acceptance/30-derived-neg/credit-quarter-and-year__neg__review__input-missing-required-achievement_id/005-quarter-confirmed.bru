@@ -1,7 +1,7 @@
 meta {
-  name: credit-quarter-and-year#reviewed
+  name: credit-quarter-and-year#quarter-confirmed
   type: http
-  seq: 9
+  seq: 5
 }
 
 post {
@@ -13,8 +13,8 @@ post {
 headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
-  x-evidence-role: f5cc0474-23e9-582d-92ba-5c00167d61ef
-  x-evidence-asof: {{asOf_7}}
+  x-evidence-role: f3d051e1-89c9-5d27-929c-aa59a7d6b877
+  x-evidence-asof: {{asOf_3}}
 }
 
 body:json {
@@ -22,30 +22,32 @@ body:json {
 }
 
 vars:post-response {
-  identity_1_9: res.body?.id
+  address_23_5: req.getUrl()
+  address_23_5_1: res.body?._links?.["ev:confirm-achievement"]
+  identity_23_5: res.body?.id
 }
 
 assert {
   res.status: eq 201
-  res.body?.confirmed_at: eq "2026-03-29T09:00:00Z"
+  res.body?.confirmed_at: eq "2026-01-02T09:00:00Z"
 }
 
 script:pre-request {
-  const value = bru.getVar("address_1_8_1");
+  const value = bru.getVar("address_23_3_1");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
   let href = link?.href;
-  if (value == null) href = bru.getEnvVar("host").replace(/\/$/, "") + "/quarter-review-requests/{quarterReviewRequestId}/confirmation";
-  if (typeof href !== "string" || !href) throw new Error("Missing ev:confirm-quarter-review target");
+  if (value == null) href = bru.getEnvVar("host").replace(/\/$/, "") + "/quarterly-target-requests/{quarterlyTargetRequestId}/confirmation/quarterly-target";
+  if (typeof href !== "string" || !href) throw new Error("Missing ev:confirm-quarterly-target target");
   if (templated || value == null) {
-    const parameters = {"quarterReviewRequestId":"capture_1_8_1"};
+    const parameters = {"quarterlyTargetRequestId":"capture_23_3_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_1_8");
+  const base = bru.getVar("address_23_3");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);
@@ -78,8 +80,12 @@ tests {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
-  test("$[\"achievement_id\"]", function () {
-    expect(res.body?.achievement_id).to.deep.equal(bru.getVar("identity_1_6"));
+  test("HAL link ev:confirm-achievement", function () {
+    const value = res.body?._links?.["ev:confirm-achievement"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("$[\"request_id\"]", function () {
+    expect(res.body?.request_id).to.deep.equal(bru.getVar("identity_23_3"));
   });
 }
 
