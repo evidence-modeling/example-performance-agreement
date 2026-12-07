@@ -1,11 +1,10 @@
 {
-  "id": "S05",
-  "kind": "slice",
+  "sliceKey": "confirmConfirmationQuarterlyTarget",
   "tier": "smoke",
-  "title": "Implement POST /quarterly-target-requests/{quarterlyTargetRequestId}/confirmation/quarterly-target",
   "dependsOn": [
-    "S03"
+    "requestRequestQuarterlyTarget"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "credit-quarter-and-year",
     "flowFolder": "00-smoke/flow-001",

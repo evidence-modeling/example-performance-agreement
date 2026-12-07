@@ -1,12 +1,11 @@
 {
-  "id": "S08",
-  "kind": "slice",
+  "sliceKey": "requestRequestQuarterReview",
   "tier": "smoke",
-  "title": "Implement POST /performance-agreements/{contractId}/quarter-reviews",
   "dependsOn": [
-    "S03",
-    "S06"
+    "confirmConfirmationAchievement",
+    "requestRequestQuarterlyTarget"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "credit-quarter-and-year",
     "flowFolder": "00-smoke/flow-001",

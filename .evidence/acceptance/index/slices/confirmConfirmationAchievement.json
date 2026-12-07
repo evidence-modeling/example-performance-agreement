@@ -1,12 +1,11 @@
 {
-  "id": "S06",
-  "kind": "slice",
+  "sliceKey": "confirmConfirmationAchievement",
   "tier": "smoke",
-  "title": "Implement POST /performance-agreements/{contractId}/confirmations/achievements",
   "dependsOn": [
-    "S05",
-    "S04"
+    "confirmConfirmationAnnualTarget",
+    "confirmConfirmationQuarterlyTarget"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "credit-quarter-and-year",
     "flowFolder": "00-smoke/flow-001",

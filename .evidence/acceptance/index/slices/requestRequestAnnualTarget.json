@@ -1,11 +1,10 @@
 {
-  "id": "S02",
-  "kind": "slice",
+  "sliceKey": "requestRequestAnnualTarget",
   "tier": "smoke",
-  "title": "Implement POST /performance-agreements/{contractId}/annual-target",
   "dependsOn": [
-    "S01"
+    "signContractPerformanceAgreement"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "credit-quarter-and-year",
     "flowFolder": "00-smoke/flow-001",

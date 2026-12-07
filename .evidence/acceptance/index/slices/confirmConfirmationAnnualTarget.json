@@ -1,11 +1,10 @@
 {
-  "id": "S04",
-  "kind": "slice",
+  "sliceKey": "confirmConfirmationAnnualTarget",
   "tier": "smoke",
-  "title": "Implement POST /performance-agreements/{contractId}/annual-target/confirmation",
   "dependsOn": [
-    "S02"
+    "requestRequestAnnualTarget"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "credit-quarter-and-year",
     "flowFolder": "00-smoke/flow-001",

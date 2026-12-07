@@ -1,12 +1,11 @@
 {
-  "id": "S07",
-  "kind": "slice",
+  "sliceKey": "confirmConfirmationQuarterLock",
   "tier": "smoke",
-  "title": "Implement POST /quarterly-target-requests/{quarterlyTargetRequestId}/confirmation/quarter-lock",
   "dependsOn": [
-    "S03",
-    "S06"
+    "confirmConfirmationAchievement",
+    "requestRequestQuarterlyTarget"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "credit-quarter-and-year",
     "flowFolder": "00-smoke/flow-001",
