@@ -1,13 +1,12 @@
 # 销售绩效协议
 
-在 Evidence 桌面端打开本仓库根目录。已安装 Evidence CLI 时，可以在这里运行 `evidence inspect --workspace .`。
+在 Evidence 桌面端打开本仓库根目录。
 
-下文的 `pnpm` 命令和参考服务使用 [Evidence 主仓库](https://github.com/evidence-modeling/Evidence) 的工具链。在主仓库根目录运行以下命令，后续命令也从该目录执行。
+使用 Node.js 22.22.2 或更高的 22.x 版本和 npm。在本仓库根目录运行以下命令。安装脚本从 npm 获取 `.evidence-cli-version` 指定的精确版本，连同当前平台的 oasdiff 一起装入 `.evidence-cli/`。请核对打印的版本。安装失败时先检查该版本是否已发布，再检查是否允许安装可选依赖。
 
 ```sh
-pnpm install
-pnpm examples:fetch performance-agreement
-pnpm nx build cli
+scripts/install-evidence
+scripts/evidence --version
 ```
 
 ## 业务背景
@@ -34,14 +33,15 @@ pnpm nx build cli
 
 ## 运行案例
 
-先在仓库根目录完成 `pnpm install` 和 `pnpm nx build cli`，然后执行以下三条命令。
+在仓库根目录运行以下命令。
 
 ```sh
-pnpm evidence check --workspace examples/performance-agreement --scope 74f8c0ab-3650-5e30-9442-246de9b6f9d3
-pnpm evidence story --workspace examples/performance-agreement --flow credit-quarter-and-year
-pnpm evidence export --workspace examples/performance-agreement --verify
+scripts/evidence check --workspace . --scope 74f8c0ab-3650-5e30-9442-246de9b6f9d3
+scripts/evidence story --workspace . --flow credit-quarter-and-year
+scripts/evidence export --workspace . --verify
+node --test scripts/model.test.mjs
 ```
 
 ## 在桌面端体验
 
-打开 `examples/performance-agreement`，按 `Cmd/Ctrl+3` 进入业务流。播放 `credit-quarter-and-year`，从季度和年度两处定位同一份签约凭证。用 What-If 探索输入不满足规则的情况：例如选中「季度复核回执」，设想经理错过复核截止时间，查看后续锁账是否还能推进。
+打开 `.`，按 `Cmd/Ctrl+3` 进入业务流。播放 `credit-quarter-and-year`，从季度和年度两处定位同一份签约凭证。用 What-If 探索输入不满足规则的情况：例如选中「季度复核回执」，设想经理错过复核截止时间，查看后续锁账是否还能推进。
